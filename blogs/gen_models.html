@@ -298,19 +298,19 @@
             ← Back to all blogs
         </a>
 
-        <p class="post-meta"><time datetime="2026-08-19">August 19, 2026</time></p>
+        <p class="post-meta"><time datetime="2026-03-19">March 19, 2026</time></p>
         <h1>The Evolution of Generative Models</h1>
         <p class="subtitle">
             From counting to energy, to latents, to adversaries, to autoregression,
-            to score and flow &mdash; one problem, seven answers.
+            to score and flow, with one problem and seven answers.
         </p>
 
         <p>
             Every generative model in this post is an answer to the same question: given samples from an
             unknown distribution, how do you build a machine that produces new samples from it? What
-            changes across seventy years is <em>what object the model represents</em> &mdash; a table of
+            changes across seventy years is <em>what object the model represents</em>, whether a table of
             counts, an energy, a latent-variable decoder, a sampler, a conditional, a score, or a
-            velocity field &mdash; and each choice determines the training objective and the sampling
+            velocity field, and each choice determines the training objective and the sampling
             procedure that follow from it.
         </p>
         <p>
@@ -326,11 +326,11 @@
             <ol>
                 <li><a href="#setup">The problem and the notation</a></li>
                 <li><a href="#one-objective">One objective and three obstacles</a></li>
-                <li><a href="#era1">Era I &mdash; Classical probabilistic models (1950s&ndash;2000s)</a></li>
-                <li><a href="#era2">Era II &mdash; Early neural generative models (1980s&ndash;2012)</a></li>
-                <li><a href="#era3">Era III &mdash; The deep generative era (2013&ndash;2019)</a></li>
-                <li><a href="#era4">Era IV &mdash; The diffusion era (2020&ndash;2023)</a></li>
-                <li><a href="#era5">Era V &mdash; Flow matching and hybrids (2022&ndash;)</a></li>
+                <li><a href="#era1">Era I: Classical probabilistic models (1950s&ndash;2000s)</a></li>
+                <li><a href="#era2">Era II: Early neural generative models (1980s&ndash;2012)</a></li>
+                <li><a href="#era3">Era III: The deep generative era (2013&ndash;2019)</a></li>
+                <li><a href="#era4">Era IV: The diffusion era (2020&ndash;2023)</a></li>
+                <li><a href="#era5">Era V: Flow matching and hybrids (2022&ndash;)</a></li>
                 <li><a href="#unifying">The unifying picture</a></li>
             </ol>
         </div>
@@ -338,7 +338,7 @@
         <h2 id="setup">1. The problem and the notation</h2>
 
         <p>
-            Fix a data space $\mathcal{X}$ &mdash; $\mathbb{R}^D$ for images and audio, $\mathcal{V}^T$
+            Fix a data space $\mathcal{X}$, with $\mathbb{R}^D$ for images and audio, and $\mathcal{V}^T$
             (sequences of tokens from a finite vocabulary $\mathcal{V}$) for text. There is a true but
             unknown distribution $p_{\text{data}}$ on $\mathcal{X}$, and we observe a finite dataset
         </p>
@@ -392,7 +392,7 @@
         <h2 id="one-objective">2. One objective and three obstacles</h2>
 
         <p>
-            Nearly every model before 2014 &mdash; and most after &mdash; is trained by
+            Nearly every model before 2014, and most after, is trained by
             <strong>maximum likelihood</strong>:
         </p>
         $$\theta^\star = \arg\max_{\theta}\; \frac{1}{N}\sum_{i=1}^{N} \log p_\theta\!\left(x^{(i)}\right).$$
@@ -409,8 +409,8 @@
             infinite penalty wherever $p_{\text{data}} > 0$ but $p_\theta \to 0$, so maximum-likelihood
             models are <strong>mode-covering</strong>: they would rather smear probability over empty
             regions than drop a mode. This single fact explains why VAEs produce blurry images, why
-            language models assign non-trivial probability to nonsense, and why GANs &mdash; which
-            minimize a different divergence &mdash; behave in the opposite way (sharp, but
+            language models assign non-trivial probability to nonsense, and why GANs, which
+            minimize a different divergence, behave in the opposite way (sharp, but
             mode-dropping).
         </p>
 
@@ -435,8 +435,8 @@
             </li>
             <li>
                 <strong>The expressiveness obstacle.</strong> You can sidestep both by restricting the
-                architecture so that $\log p_\theta(x)$ is closed-form &mdash; a factorized chain rule
-                (autoregressive) or an invertible map (normalizing flows) &mdash; but you pay in
+                architecture so that $\log p_\theta(x)$ is closed-form, using a factorized chain rule
+                (autoregressive) or an invertible map (normalizing flows), but you pay in
                 architectural freedom or sampling speed.
             </li>
         </ol>
@@ -488,7 +488,7 @@
             </div>
         </div>
 
-        <h2 id="era1">3. Era I &mdash; Classical probabilistic models (1950s&ndash;2000s)</h2>
+        <h2 id="era1">3. Era I: Classical probabilistic models (1950s&ndash;2000s)</h2>
 
         <p>
             The classical era establishes the three templates that everything else inherits: the
@@ -529,7 +529,7 @@
         $$\hat\theta_{w \mid c} = \frac{C(c,w)}{C(c)}.$$
 
         <div class="algo">
-            <div class="algo-title">Algorithm 1 &mdash; Count-based training and sampling</div>
+            <div class="algo-title">Algorithm 1: Count-based training and sampling</div>
 <pre><code>Train:
   1. C <- empty hash map                    # sparse count table
   2. for each sequence x in D:
@@ -548,7 +548,7 @@ Sample:
         <h4>Inference / generation</h4>
         <p>
             <strong>Ancestral sampling</strong>: draw $x_1 \sim \theta_{\cdot \mid c_1}$, append it to the
-            context, draw $x_2$, and so on. Every draw is an exact sample from $p_\theta$ &mdash; a
+            context, draw $x_2$, and so on. Every draw is an exact sample from $p_\theta$, a
             property autoregressive models keep forever and that no other family (except flows) enjoys.
             Density evaluation is a single pass of table lookups.
         </p>
@@ -566,8 +566,8 @@ Sample:
 
         <div class="callout">
             <p>
-                <strong>Connection forward.</strong> Every autoregressive neural model &mdash; NPLM, RNN,
-                PixelCNN, WaveNet, GPT &mdash; keeps the factorization $\prod_t p_\theta(x_t \mid x_{\lt t})$
+                <strong>Connection forward.</strong> Every autoregressive neural model, including NPLM, RNN,
+                PixelCNN, WaveNet, and GPT, keeps the factorization $\prod_t p_\theta(x_t \mid x_{\lt t})$
                 verbatim and changes only <em>how the conditional is computed</em>: replace the lookup
                 table with a function approximator that maps contexts into a shared vector space. Then
                 similar contexts share statistical strength automatically, and smoothing becomes
@@ -586,8 +586,8 @@ Sample:
         \qquad \theta = \{\pi_k, \mu_k, \Sigma_k\}_{k=1}^K, \quad \textstyle\sum_k \pi_k = 1.$$
         <p>
             The log-likelihood $\sum_i \log \sum_k \pi_k \mathcal{N}(x^{(i)}; \mu_k,\Sigma_k)$ has a
-            logarithm outside a sum, so it has no closed-form maximizer. The fix &mdash; and this is the
-            most consequential derivation in the whole post &mdash; is to introduce an arbitrary
+            logarithm outside a sum, so it has no closed-form maximizer. The fix, and this is the
+            most consequential derivation in the whole post, is to introduce an arbitrary
             distribution $q(z)$ and apply Jensen's inequality:
         </p>
         $$\log p_\theta(x) = \log \sum_z q(z)\frac{p_\theta(x,z)}{q(z)}
@@ -606,7 +606,7 @@ Sample:
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 2 &mdash; EM for a Gaussian mixture</div>
+            <div class="algo-title">Algorithm 2: EM for a Gaussian mixture</div>
 <pre><code>Init: pi, mu, Sigma  (e.g. k-means)
 repeat until the log-likelihood stops improving:
 
@@ -638,7 +638,7 @@ repeat until the log-likelihood stops improving:
             <li>
                 <strong>Factor analysis and probabilistic PCA</strong> take $z \in \mathbb{R}^d$ continuous
                 with a linear decoder, $x = Wz + \mu + \varepsilon$. This is <em>exactly</em> a VAE with a
-                linear decoder &mdash; and because everything is Gaussian, the posterior is available in
+                linear decoder, and because everything is Gaussian, the posterior is available in
                 closed form, so no encoder network is needed.
             </li>
             <li>
@@ -680,7 +680,7 @@ repeat until the log-likelihood stops improving:
             thirty years.
         </p>
 
-        <h2 id="era2">4. Era II &mdash; Early neural generative models (1980s&ndash;2012)</h2>
+        <h2 id="era2">4. Era II: Early neural generative models (1980s&ndash;2012)</h2>
 
         <h3>4.1 Boltzmann machines: learning an energy</h3>
 
@@ -709,7 +709,7 @@ repeat until the log-likelihood stops improving:
             Read it as a contrast: <em>push energy down on real data, push energy up on the model's own
             samples.</em> Training halts when the two phases balance, i.e. when the model's samples are
             statistically indistinguishable from the data under the energy's sufficient statistics. The
-            negative phase requires sampling from $p_\theta$ &mdash; which requires MCMC &mdash; and that
+            negative phase requires sampling from $p_\theta$, which requires MCMC, and that
             is the bottleneck.
         </p>
 
@@ -726,21 +726,21 @@ repeat until the log-likelihood stops improving:
           p_\theta(v_i = 1 \mid h) = \sigma\big(b_i + W_{i,:}\, h\big),$$
         <p>
             with $\sigma$ the logistic function. Factorized conditionals mean an entire layer can be
-            resampled in one vectorized operation &mdash; <strong>block Gibbs sampling</strong>. The free
+            resampled in one vectorized operation, <strong>block Gibbs sampling</strong>. The free
             energy is also closed-form, $F_\theta(v) = -b^\top v - \sum_j \mathrm{softplus}(c_j + W_{:,j}^\top v)$,
             and the weight gradient reduces to a difference of correlations,
             $\nabla_W \log p_\theta(v) = \mathbb{E}_{\text{data}}[v h^\top] - \mathbb{E}_{\text{model}}[v h^\top]$.
         </p>
         <p>
             <strong>Contrastive divergence (CD-$k$)</strong> approximates the intractable model
-            expectation by running the Gibbs chain for only $k$ steps &mdash; often $k=1$ &mdash;
+            expectation by running the Gibbs chain for only $k$ steps, often $k=1$,
             initialized <em>at the data</em> rather than at random. It is a biased gradient estimator (it
             does not follow the gradient of any objective exactly), but it works well enough in practice
             and made deep unsupervised learning viable in 2006.
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 3 &mdash; RBM training with CD-k</div>
+            <div class="algo-title">Algorithm 3: RBM training with CD-k</div>
 <pre><code>repeat:
   1. sample minibatch v0 ~ D
   2. h0 ~ p(h | v0)                          # positive phase, one vectorized pass
@@ -759,7 +759,7 @@ repeat until the log-likelihood stops improving:
         <h4>Inference / generation</h4>
         <p>
             There is no ancestral shortcut. To sample you must run the Gibbs chain from a random state
-            until it mixes, which for a multimodal energy can take arbitrarily long &mdash; the chain gets
+            until it mixes, which for a multimodal energy can take arbitrarily long, because the chain gets
             trapped in a basin and rarely crosses between modes. This <em>mixing problem</em> is the
             fundamental limitation of energy-based generation, and it is precisely what diffusion solves
             fifteen years later.
@@ -786,12 +786,12 @@ repeat until the log-likelihood stops improving:
         </p>
         $$J(\theta) = \tfrac{1}{2}\,\mathbb{E}_{p_{\text{data}}}\big\Vert s_\theta(x) - \nabla_x \log p_{\text{data}}(x) \big\Vert^2,$$
         <p>
-            which looks unusable because $\nabla_x\log p_{\text{data}}$ is unknown &mdash; but integration
+            which looks unusable because $\nabla_x\log p_{\text{data}}$ is unknown, but integration
             by parts eliminates it, leaving an objective computable from data alone:
         </p>
         $$J(\theta) = \mathbb{E}_{p_{\text{data}}}\!\left[\operatorname{tr}\big(\nabla_x s_\theta(x)\big) + \tfrac{1}{2}\Vert s_\theta(x)\Vert^2 \right] + \text{const}.$$
         <p>
-            The remaining cost is the trace of the Jacobian, which is $O(D)$ backward passes &mdash;
+            The remaining cost is the trace of the Jacobian, which is $O(D)$ backward passes,
             prohibitive for images. Two workarounds were found: <em>sliced</em> score matching
             (Hutchinson's estimator) and, far more importantly, <strong>denoising score matching</strong>
             (Vincent, 2011). Perturb the data with Gaussian noise,
@@ -822,7 +822,7 @@ repeat until the log-likelihood stops improving:
             $p_\theta(x_t \mid x_{\lt t}) = \mathrm{softmax}\big(g_\theta(\mathbf{e}_{x_{t-n+1}},\dots,\mathbf{e}_{x_{t-1}})\big)$.
             Contexts now live in $\mathbb{R}^d$ and share statistical strength; the exponential table is
             gone. <strong>NADE</strong> (2011) applied the same idea to arbitrary binary vectors with
-            weight sharing across conditionals. The factorization is unchanged from &sect;3.1 &mdash; only
+            weight sharing across conditionals. The factorization is unchanged from &sect;3.1, and only
             the function class changed.
         </p>
         <p>
@@ -835,7 +835,7 @@ repeat until the log-likelihood stops improving:
             sampling.
         </p>
 
-        <h2 id="era3">5. Era III &mdash; The deep generative era (2013&ndash;2019)</h2>
+        <h2 id="era3">5. Era III: The deep generative era (2013&ndash;2019)</h2>
 
         <h3>5.1 Variational autoencoders: amortized EM with a reparameterization</h3>
 
@@ -875,12 +875,12 @@ repeat until the log-likelihood stops improving:
         <p>
             Now the randomness is in $\varepsilon$, which does not depend on $\phi$, and the gradient flows
             straight through $\mu_\phi$ and $\sigma_\phi$. The resulting estimator has dramatically lower
-            variance than the score-function (REINFORCE) alternative, and that variance reduction &mdash;
-            not the ELBO, which was thirty years old &mdash; is what made the VAE work.
+            variance than the score-function (REINFORCE) alternative, and that variance reduction,
+            not the ELBO, which was thirty years old, is what made the VAE work.
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 4 &mdash; VAE training and sampling</div>
+            <div class="algo-title">Algorithm 4: VAE training and sampling</div>
 <pre><code>Train:
   repeat:
     1. x        ~ minibatch from D
@@ -899,7 +899,7 @@ Sample:
 
         <h4>Inference / generation</h4>
         <p>
-            Sampling is a single decoder pass from a prior draw &mdash; fast and simple. Density is only
+            Sampling is a single decoder pass from a prior draw, fast and simple. Density is only
             available as the lower bound $\mathcal{L}$ (tightened, if needed, by importance weighting as
             in IWAE). The encoder also gives you a useful representation for free, which is why VAEs
             remain ubiquitous as <em>components</em> even where they lost as standalone image generators.
@@ -936,7 +936,7 @@ Sample:
             <strong>Setup.</strong> Define the model <em>implicitly</em>. A generator
             $G_\theta : \mathcal{Z}\to\mathcal{X}$ pushes a simple prior forward,
             $x = G_\theta(z)$ with $z\sim p(z)$, inducing a distribution $p_\theta$ that you can sample
-            from but whose density you cannot evaluate &mdash; there is no $\log p_\theta(x)$ anywhere in
+            from but whose density you cannot evaluate, since there is no $\log p_\theta(x)$ anywhere in
             the method. Since likelihood is off the table, we need a different way to compare $p_\theta$
             to $p_{\text{data}}$: <strong>train a critic to tell them apart</strong>.
         </p>
@@ -970,12 +970,12 @@ Sample:
             with the earth-mover distance via the Kantorovich&ndash;Rubinstein dual,
             $W_1(p_{\text{data}},p_\theta) = \sup_{\Vert f\Vert_L\le 1}\mathbb{E}_{p_{\text{data}}}[f] - \mathbb{E}_{p_\theta}[f]$,
             enforced with weight clipping or a gradient penalty. Wasserstein distance gives useful
-            gradients even when the two distributions have disjoint support &mdash; the common case for
+            gradients even when the two distributions have disjoint support, the common case for
             data on a low-dimensional manifold.
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 5 &mdash; GAN training (non-saturating)</div>
+            <div class="algo-title">Algorithm 5: GAN training (non-saturating)</div>
 <pre><code>repeat:
   # --- critic: n_critic steps (n_critic = 1 for vanilla GAN, ~5 for WGAN-GP)
   for i = 1..n_critic:
@@ -995,7 +995,7 @@ Sample:
             One forward pass: $z\sim\mathcal{N}(0,I)$, $x = G_\theta(z)$. This is the fastest sampler of
             any family, and by 2019 StyleGAN had made it the best-looking one too. The price is that
             there is no likelihood, no encoder (unless you add one), and training is a non-stationary
-            game rather than an optimization &mdash; hence <strong>mode collapse</strong> (the generator
+            game rather than an optimization, hence <strong>mode collapse</strong> (the generator
             maps many $z$ to one $x$), oscillation, and sensitivity to almost every hyperparameter.
         </p>
 
@@ -1015,8 +1015,8 @@ Sample:
         <h3>5.3 Normalizing flows: exact likelihood by construction</h3>
 
         <p>
-            <strong>Setup.</strong> Let $f_\theta : \mathcal{Z}\to\mathcal{X}$ be a <em>diffeomorphism</em>
-            &mdash; invertible and differentiable, with $\dim\mathcal{Z} = \dim\mathcal{X} = D$. Setting
+            <strong>Setup.</strong> Let $f_\theta : \mathcal{Z}\to\mathcal{X}$ be a <em>diffeomorphism</em>,
+            invertible and differentiable, with $\dim\mathcal{Z} = \dim\mathcal{X} = D$. Setting
             $x = f_\theta(z)$ with $z\sim p_Z = \mathcal{N}(0,I)$, the change-of-variables formula gives
             the density exactly:
         </p>
@@ -1057,7 +1057,7 @@ Sample:
         $$\frac{d}{dt}\log p_t(x_t) = -\nabla\!\cdot\! v_\theta(x_t,t) = -\operatorname{tr}\!\big(\nabla_x v_\theta(x_t,t)\big).$$
         <p>
             Now $v_\theta$ can be <em>any</em> network: invertibility comes free from the ODE, and the
-            $\log\det$ becomes a divergence (estimable with Hutchinson's trick). Beautiful &mdash; but
+            $\log\det$ becomes a divergence (estimable with Hutchinson's trick). Beautiful, but
             training by maximum likelihood requires integrating the ODE and backpropagating through the
             solver on every step, which is slow and stiff. FFJORD works; it just costs too much.
         </p>
@@ -1095,7 +1095,7 @@ Sample:
         \log p_\theta\big(x_t \mid x_{\lt t}\big).$$
         <p>
             Two properties make this the most scalable objective in machine learning. First, the loss is
-            <em>exact</em> &mdash; no bound, no adversary, no MCMC, so the training curve means something
+            <em>exact</em>, with no bound, no adversary, and no MCMC, so the training curve means something
             and improvements are monotone in a real quantity (perplexity, equivalently bits per token,
             equivalently compression). Second, with causal masking all $T$ conditionals are computed in a
             <strong>single parallel forward pass</strong> under teacher forcing: position $t$ predicts
@@ -1105,7 +1105,7 @@ Sample:
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 6 &mdash; Autoregressive Transformer: training and sampling</div>
+            <div class="algo-title">Algorithm 6: Autoregressive Transformer, training and sampling</div>
 <pre><code>Train (one parallel pass over the whole sequence):
   1. x = (x_1..x_T)  ~ minibatch
   2. H     <- Transformer_theta(embed(x), causal_mask)    # H[t] sees only x_&lt;t
@@ -1127,7 +1127,7 @@ Sample (sequential; T passes, KV-cached):
         <h4>Inference / generation</h4>
         <p>
             Sampling is inherently sequential: $T$ forward passes, each depending on the last. Caching
-            keys and values makes each step cheap, but latency remains $O(T)$ &mdash; the exact mirror of
+            keys and values makes each step cheap, but latency remains $O(T)$, the exact mirror of
             training's parallelism. Temperature $\tau$, top-$k$, and nucleus (top-$p$) truncation are
             post-hoc corrections to the fact that a mode-covering, forward-KL-trained model puts real
             probability mass on the long tail of bad continuations.
@@ -1141,7 +1141,7 @@ Sample (sequential; T passes, KV-cached):
             while losing images to diffusion.
         </p>
 
-        <h2 id="era4">6. Era IV &mdash; The diffusion era (2020&ndash;2023)</h2>
+        <h2 id="era4">6. Era IV: The diffusion era (2020&ndash;2023)</h2>
 
         <p>
             The idea is disarmingly simple. Learning to map noise to data in one jump is hard; learning to
@@ -1159,7 +1159,7 @@ Sample (sequential; T passes, KV-cached):
         $$q(x_t \mid x_{t-1}) = \mathcal{N}\big(x_t;\, \sqrt{1-\beta_t}\,x_{t-1},\; \beta_t I\big).$$
         <p>
             Nothing here is learned. Because Gaussians compose, the $t$-step marginal is available in
-            closed form &mdash; the property the whole method depends on. With
+            closed form, the property the whole method depends on. With
             $\alpha_t = 1-\beta_t$ and $\bar\alpha_t = \prod_{s\le t}\alpha_s$,
         </p>
         $$q(x_t \mid x_0) = \mathcal{N}\big(x_t;\, \sqrt{\bar\alpha_t}\,x_0,\; (1-\bar\alpha_t)I\big),
@@ -1203,7 +1203,7 @@ Sample (sequential; T passes, KV-cached):
         </ul>
         <p>
             Ho et al. showed that dropping the per-step weights from the ELBO gives a simpler and
-            empirically better objective &mdash; the loss that launched the era:
+            empirically better objective, the loss that launched the era:
         </p>
         $$\boxed{\;\mathcal{L}_{\text{simple}}(\theta) =
         \mathbb{E}_{t\sim\mathcal{U}\{1,T\}}\;\mathbb{E}_{x_0\sim p_{\text{data}}}\;\mathbb{E}_{\varepsilon\sim\mathcal{N}(0,I)}
@@ -1217,7 +1217,7 @@ Sample (sequential; T passes, KV-cached):
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 7 &mdash; DDPM training and ancestral sampling</div>
+            <div class="algo-title">Algorithm 7: DDPM training and ancestral sampling</div>
 <pre><code>Train:
   repeat:
     1. x0  ~ D
@@ -1246,7 +1246,7 @@ Sample (ancestral, T steps):
         $$dx = \big[f(x,t) - g(t)^2\,\nabla_x \log p_t(x)\big]dt + g(t)\,d\bar w .$$
         <p>
             More useful still, there is a <em>deterministic</em> ODE with the same time-marginals
-            $p_t$ &mdash; the <strong>probability-flow ODE</strong>:
+            $p_t$, the <strong>probability-flow ODE</strong>:
         </p>
         $$\frac{dx}{dt} = f(x,t) - \tfrac{1}{2}g(t)^2\,\nabla_x \log p_t(x)
         \;\approx\; f(x,t) - \tfrac{1}{2}g(t)^2\, s_\theta(x,t).$$
@@ -1266,7 +1266,7 @@ Sample (ancestral, T steps):
             </li>
             <li>
                 Deterministic sampling makes the map $x_T \mapsto x_0$ invertible, giving latent
-                interpolation and real-image editing &mdash; the properties GANs had and VAEs promised.
+                interpolation and real-image editing, the properties GANs had and VAEs promised.
             </li>
         </ol>
 
@@ -1283,8 +1283,8 @@ Sample (ancestral, T steps):
         $$\tilde\varepsilon_\theta(x_t,t,c) = \varepsilon_\theta(x_t,t,\varnothing)
         + w\big[\varepsilon_\theta(x_t,t,c) - \varepsilon_\theta(x_t,t,\varnothing)\big], \qquad w \gt 1 .$$
         <p>
-            This sharpens the conditional distribution &mdash; effectively sampling from something like
-            $p(x)p(c\mid x)^w$ &mdash; and trades diversity for prompt fidelity. It is the single most
+            This sharpens the conditional distribution, effectively sampling from something like
+            $p(x)p(c\mid x)^w$, and trades diversity for prompt fidelity. It is the single most
             important practical trick in text-to-image generation, and it is worth noticing that it is a
             deliberate <em>departure</em> from maximum likelihood: we correct the mode-covering bias of
             &sect;2 at inference time rather than at training time.
@@ -1292,11 +1292,11 @@ Sample (ancestral, T steps):
         <p>
             <strong>Latent diffusion.</strong> Running diffusion on $512\times512\times3$ pixels is
             wasteful, because most of that capacity models imperceptible high-frequency detail. Latent
-            diffusion first trains an autoencoder (with perceptual and <em>adversarial</em> losses &mdash;
+            diffusion first trains an autoencoder (with perceptual and <em>adversarial</em> losses, with
             &sect;5.2 returning as a component) to compress images by roughly $8\times$ per side, then runs
             the entire diffusion process in that latent space. A one- to two-order-of-magnitude compute
-            reduction is what made Stable Diffusion runnable on a consumer GPU, and the pattern
-            &mdash; <em>learn a compact space, then model the distribution inside it</em> &mdash; is now
+            reduction is what made Stable Diffusion runnable on a consumer GPU, and the pattern,
+            <em>learn a compact space, then model the distribution inside it</em>, is now
             standard for video and audio too.
         </p>
 
@@ -1310,7 +1310,7 @@ Sample (ancestral, T steps):
             </p>
         </div>
 
-        <h2 id="era5">7. Era V &mdash; Flow matching and hybrids (2022&ndash;)</h2>
+        <h2 id="era5">7. Era V: Flow matching and hybrids (2022&ndash;)</h2>
 
         <h3>7.1 Flow matching: regress the velocity, skip the simulation</h3>
 
@@ -1321,7 +1321,7 @@ Sample (ancestral, T steps):
         </p>
         $$\mathcal{L}_{\text{FM}}(\theta) = \mathbb{E}_{t,\,x_t\sim p_t}\big\Vert v_\theta(x_t,t) - u_t(x_t)\big\Vert^2,$$
         <p>
-            where $u_t$ is a vector field generating the desired path $p_t$ &mdash; but $u_t$ is unknown.
+            where $u_t$ is a vector field generating the desired path $p_t$, but $u_t$ is unknown.
             The key theorem is that we may replace it with a <em>conditional</em> field defined per
             data point. Choose an interpolation between a noise sample $x_0\sim p_0$ and a data sample
             $x_1\sim p_{\text{data}}$,
@@ -1348,7 +1348,7 @@ Sample (ancestral, T steps):
         $$\mathcal{L}(\theta) = \mathbb{E}_{t,x_0,x_1}\big\Vert v_\theta\big((1-t)x_0 + t x_1,\, t\big) - (x_1 - x_0)\big\Vert^2 .$$
 
         <div class="algo">
-            <div class="algo-title">Algorithm 8 &mdash; Rectified flow / conditional flow matching</div>
+            <div class="algo-title">Algorithm 8: Rectified flow / conditional flow matching</div>
 <pre><code>Train:
   repeat:
     1. x1 ~ D                              # data
@@ -1373,7 +1373,7 @@ Sample (Euler, N steps; any ODE solver works):
             $\varepsilon$-prediction, $x_0$-prediction, $v$-prediction, and score. What flow matching adds
             is not a new capability but a cleaner formulation, and three real benefits: the path is a
             design choice rather than an inherited SDE, straight paths are cheaper to integrate (fewer
-            steps for the same quality), and $p_0$ need not be Gaussian &mdash; you can flow between two
+            steps for the same quality), and $p_0$ need not be Gaussian, so you can flow between two
             arbitrary distributions, which is what makes image-to-image and cross-modal transport natural.
             The current generation of large image and video models is trained this way.
         </p>
@@ -1536,7 +1536,7 @@ Sample (Euler, N steps; any ODE solver works):
             <li>
                 <strong>Counting $\to$ Transformers.</strong> Identical factorization
                 $\prod_t p(x_t\mid x_{\lt t})$, identical cross-entropy objective, identical ancestral
-                sampler. Only the estimator of the conditional changed &mdash; from a table to a function
+                sampler. Only the estimator of the conditional changed, from a table to a function
                 that generalizes across contexts.
             </li>
             <li>
@@ -1581,7 +1581,7 @@ Sample (Euler, N steps; any ODE solver works):
             mode-seeking and gives sharpness with dropped modes; the denoising regression that underlies
             diffusion and flow matching is likelihood-flavored but reweighted to emphasize the noise
             levels that matter perceptually, which is why it gets both. Guidance and truncated sampling
-            are inference-time corrections applied on top &mdash; deliberate, useful departures from the
+            are inference-time corrections applied on top, as deliberate, useful departures from the
             distribution the model was fit to.
         </p>
         <p>
@@ -1596,7 +1596,7 @@ Sample (Euler, N steps; any ODE solver works):
             genuinely sequential data (language, code) still belongs to autoregression, where the exact
             chain rule and fully parallel teacher-forced training are hard to beat. Continuous,
             high-dimensional, simultaneously-structured data (images, audio, video, molecules, protein
-            structure) belongs to transport &mdash; diffusion and flow matching &mdash; where
+            structure) belongs to transport, meaning diffusion and flow matching, where
             coarse-to-fine refinement beats committing to a scan order. The interesting frontier is where
             the two meet: discrete diffusion pulling parallel decoding into language, and autoregressive
             backbones with continuous heads pulling sequential structure into images and video.

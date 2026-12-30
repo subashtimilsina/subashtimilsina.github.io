@@ -266,7 +266,7 @@
             ← Back to all blogs
         </a>
 
-        <p class="post-meta"><time datetime="2026-05-19">May 19, 2026</time></p>
+        <p class="post-meta"><time datetime="2026-05-01">May 1, 2026</time></p>
         <h1>How to Do Distribution Matching</h1>
         <p class="subtitle">
             Differences, ratios, and the awkward fact that you only have samples.
@@ -287,9 +287,9 @@
         <p>
             where $P$ is a target we can only sample from and $Q_\theta$ is a model we control. The whole
             difficulty is that $D$ is defined in terms of densities we do not have. This post is about the
-            machinery people use to get around that, starting from the taxonomy that organizes it
-            &mdash; comparing distributions by <strong>difference</strong> or by <strong>ratio</strong>
-            &mdash; and ending with where each choice shows up in systems today.
+            machinery people use to get around that, starting from the taxonomy that organizes it,
+            comparing distributions by <strong>difference</strong> or by <strong>ratio</strong>,
+            and ending with where each choice shows up in systems today.
         </p>
 
         <div class="toc">
@@ -321,7 +321,7 @@
             Three properties determine whether a given discrepancy $D$ is usable for this. It must be a
             <strong>valid divergence</strong> ($D(P,Q) \ge 0$ with equality iff $P = Q$, at least for the
             distributions we care about); it must be <strong>estimable from finite samples</strong>,
-            because that is all we have; and &mdash; most restrictive of all &mdash; the map
+            because that is all we have; and, most restrictive of all, the map
             $\theta \mapsto D(P, Q_\theta)$ must be <strong>continuous and differentiable with useful
             gradients</strong>. Section 3 is about how badly the third condition can fail.
         </p>
@@ -341,8 +341,8 @@
                 <tr><td>$\mu_P$</td><td>Kernel mean embedding, $\mu_P = \mathbb{E}_{X\sim P}[k(\cdot, X)] \in \mathcal{H}_k$.</td></tr>
                 <tr><td>$\Pi(P,Q)$</td><td>Couplings: joint distributions on $\mathcal{X}\times\mathcal{X}$ with marginals $P$ and $Q$.</td></tr>
                 <tr><td>$\phi$, $\phi^*$</td><td>A convex generator with $\phi(1)=0$, and its convex conjugate $\phi^*(t) = \sup_u\{ut - \phi(u)\}$.</td></tr>
-                <tr><td>$r(x)$</td><td>The density ratio $p(x)/q(x)$ &mdash; the central object of &sect;5.</td></tr>
-                <tr><td>$s_P(x)$</td><td>The score $\nabla_x \log p(x)$ &mdash; the central object of &sect;8.</td></tr>
+                <tr><td>$r(x)$</td><td>The density ratio $p(x)/q(x)$, the central object of &sect;5.</td></tr>
+                <tr><td>$s_P(x)$</td><td>The score $\nabla_x \log p(x)$, the central object of &sect;8.</td></tr>
             </tbody>
         </table>
 
@@ -446,8 +446,8 @@
         <p>
             Here is the example from the WGAN paper <a href="#r-wgan">[3]</a>, and it is the single
             clearest argument in this whole literature. Let $Z \sim \mathcal{U}[0,1]$ and consider two
-            distributions on $\mathbb{R}^2$: $P_0$ is the law of $(0, Z)$ &mdash; a vertical unit segment
-            at the origin &mdash; and $P_\theta$ is the law of $(\theta, Z)$, the same segment shifted
+            distributions on $\mathbb{R}^2$: $P_0$ is the law of $(0, Z)$, a vertical unit segment
+            at the origin, and $P_\theta$ is the law of $(\theta, Z)$, the same segment shifted
             horizontally by $\theta$. Two parallel lines. As $\theta \to 0$ they visibly converge, so any
             sane notion of distance should shrink continuously to zero.
         </p>
@@ -464,7 +464,7 @@
         <p>
             The $\phi$-divergences are <em>constant</em> in $\theta$ (or infinite), so
             $\partial D/\partial\theta = 0$ almost everywhere: gradient descent receives no information
-            about which way to move. Wasserstein gives $|\theta|$, whose derivative is $\pm 1$ &mdash;
+            about which way to move. Wasserstein gives $|\theta|$, whose derivative is $\pm 1$,
             exactly the signal you want. The reason is structural. A $\phi$-divergence reads
             $P$ and $Q$ <em>pointwise</em> through $p/q$, so it is blind to how far apart the supports are;
             an IPM's witness function is <em>constrained to be smooth</em>, so it cannot spike arbitrarily
@@ -477,7 +477,7 @@
                 to lie on a low-dimensional manifold in pixel space, and a generator
                 $g_\theta : \mathbb{R}^{d}\to\mathbb{R}^{D}$ with $d \ll D$ produces samples supported on a
                 $d$-dimensional manifold too. Two such manifolds in a high-dimensional ambient space
-                generically intersect in a set of measure zero &mdash; that is, they are
+                generically intersect in a set of measure zero, that is, they are
                 <em>almost always disjoint</em>. The pathological case is the typical case, which is why
                 the original GAN's discriminator saturates: once $D$ can separate real from fake perfectly,
                 the generator's gradient vanishes.
@@ -503,8 +503,8 @@
         </p>
         $$W_p(P,Q)^p = \inf_{\gamma \in \Pi(P,Q)}\; \mathbb{E}_{(x,y)\sim\gamma}\big[\Vert x - y\Vert^p\big].$$
         <p>
-            The infimum runs over all <em>couplings</em> &mdash; joint distributions whose marginals are
-            $P$ and $Q$ &mdash; each of which is a transport plan saying how much mass moves from $x$ to
+            The infimum runs over all <em>couplings</em>, joint distributions whose marginals are
+            $P$ and $Q$, each of which is a transport plan saying how much mass moves from $x$ to
             $y$. This is a linear program, and for $p = 1$ its dual is
             <strong>Kantorovich&ndash;Rubinstein duality</strong> <a href="#r-basso">[4]</a>:
         </p>
@@ -528,8 +528,8 @@
         $$\mathbb{E}_P[f(X)] - \mathbb{E}_Q[f(Y)] = \big\langle f,\; \mu_P - \mu_Q \big\rangle_{\mathcal{H}_k},
         \qquad \mu_P := \mathbb{E}_{X\sim P}\big[k(\cdot, X)\big].$$
         <p>
-            Maximizing a linear functional over a unit ball is trivial &mdash; align $f$ with the vector
-            &mdash; so the supremum is attained in closed form by
+            Maximizing a linear functional over a unit ball is trivial, since you just align $f$ with the vector,
+            so the supremum is attained in closed form by
             $f^\star \propto \mu_P - \mu_Q$, giving
         </p>
         $$\mathrm{MMD}(P,Q) = \sup_{\Vert f\Vert_{\mathcal{H}_k}\le 1} \mathbb{E}_P[f] - \mathbb{E}_Q[f]
@@ -552,7 +552,7 @@
             $y_j = g_\theta(z_j)$.
         </p>
         <p>
-            MMD is a genuine metric &mdash; $\mathrm{MMD}(P,Q) = 0 \iff P = Q$ &mdash; precisely when $k$
+            MMD is a genuine metric, with $\mathrm{MMD}(P,Q) = 0 \iff P = Q$, precisely when $k$
             is <strong>characteristic</strong>, meaning $P \mapsto \mu_P$ is injective. Gaussian and
             Laplace kernels are characteristic on $\mathbb{R}^d$; a linear kernel is not (it only matches
             means), and a polynomial kernel of degree $d$ only matches moments up to order $d$. There is a
@@ -569,7 +569,7 @@
         $$\mathcal{E}(P,Q) = 2\,\mathbb{E}\Vert X - Y\Vert - \mathbb{E}\Vert X - X'\Vert - \mathbb{E}\Vert Y - Y'\Vert$$
         <p>
             looks like a different object but is exactly an MMD with the kernel
-            $k(x,y) = \Vert x\Vert + \Vert y\Vert - \Vert x - y\Vert$ <a href="#r-sejdinovic">[6]</a> &mdash;
+            $k(x,y) = \Vert x\Vert + \Vert y\Vert - \Vert x - y\Vert$ <a href="#r-sejdinovic">[6]</a>, and
             the statistics and machine learning literatures independently invented the same quantity. Its
             one-dimensional version is the Cramér distance, which motivated Cramér GAN
             <a href="#r-cramer">[7]</a>; the selling point there is that unlike the Wasserstein estimator,
@@ -598,7 +598,7 @@
             <em>near zero even when $P$ and $Q_\theta$ are wildly different</em>. Concretely, a
             distribution supported on only $O(\text{capacity}/\epsilon^2)$ points can fool the critic into
             reporting $\epsilon$-closeness. The metric you optimize is not the metric you named, and
-            <strong>a low critic loss is not evidence of a good generator</strong> &mdash; it may be
+            <strong>a low critic loss is not evidence of a good generator</strong>, since it may be
             evidence of mode collapse the critic cannot see.
         </p>
         <p>
@@ -658,7 +658,7 @@
             two expectations</em>. The difference is that an IPM constrains the function class and takes
             the raw difference, while a $\phi$-divergence leaves the class unconstrained and passes the
             second term through $\phi^*$. That extra nonlinearity is what makes the objective sensitive to
-            ratios &mdash; and what makes it blow up when supports are disjoint.
+            ratios, and what makes it blow up when supports are disjoint.
         </p>
 
         <h3>5.3 Forward or reverse: the direction is a design decision</h3>
@@ -668,21 +668,21 @@
         </p>
         <ul>
             <li>
-                <strong>Forward, $\mathrm{KL}(P\Vert Q_\theta)$ &mdash; mass-covering.</strong> The
+                <strong>Forward, $\mathrm{KL}(P\Vert Q_\theta)$, mass-covering.</strong> The
                 integrand is $p \log(p/q)$, which is infinite wherever $p > 0$ and $q \to 0$. The model is
                 harshly punished for missing any part of the target, so it spreads out and covers
                 everything, including the space between modes. This is what maximum likelihood minimizes,
                 and it is why likelihood-trained models produce blurry or occasionally incoherent samples.
             </li>
             <li>
-                <strong>Reverse, $\mathrm{KL}(Q_\theta\Vert P)$ &mdash; mode-seeking.</strong> The penalty
+                <strong>Reverse, $\mathrm{KL}(Q_\theta\Vert P)$, mode-seeking.</strong> The penalty
                 now fires where $q > 0$ but $p \approx 0$. The model is punished for producing anything
                 implausible but not for ignoring modes, so it concentrates on a subset of the target and
                 does it well. Sharp, less diverse.
             </li>
             <li>
-                <strong>Symmetric options</strong> &mdash; JS, Hellinger, or a $\lambda$-interpolated
-                Jensen&ndash;Shannon &mdash; sit in between and are the usual compromise.
+                <strong>Symmetric options</strong>, such as JS, Hellinger, or a $\lambda$-interpolated
+                Jensen&ndash;Shannon, sit in between and are the usual compromise.
             </li>
         </ul>
         <p>
@@ -705,8 +705,8 @@
             $d = 100$ that is hopeless: the empirical Wasserstein distance between two samples from the
             <em>same</em> distribution is large. MMD, in contrast, converges at
             $O(n^{-1/2})$ <em>independent of dimension</em>, because it is an average of a bounded kernel
-            rather than a combinatorial matching. This is the strongest argument for kernel methods
-            &mdash; and it comes with a caveat: dimension-free <em>estimation</em> rate does not mean
+            rather than a combinatorial matching. This is the strongest argument for kernel methods,
+            and it comes with a caveat: dimension-free <em>estimation</em> rate does not mean
             dimension-free <em>test power</em>. With a poorly chosen kernel, MMD's ability to distinguish
             two distributions still degrades badly, it just does so with a small variance.
         </p>
@@ -724,12 +724,12 @@
 
         <h4>The critic is never optimal</h4>
         <p>
-            Every method with a sup inside it &mdash; WGAN, f-GAN, MMD-GAN with a learned kernel &mdash;
+            Every method with a sup inside it, such as WGAN, f-GAN, and MMD-GAN with a learned kernel,
             alternates between improving the critic and improving the generator, so the generator receives
             gradients from a <em>stale, suboptimal</em> critic. The theory (optimal $D^\star$, exact JS,
             exact $W_1$) holds only at the inner optimum, which is never reached. Combined with &sect;4.4,
             this means the reported loss curve is not a distance and generally does not correlate with
-            sample quality &mdash; a notorious frustration with GAN training, and something WGAN partly
+            sample quality, a notorious frustration with GAN training, and something WGAN partly
             fixed by making the critic loss at least roughly proportional to a real distance.
         </p>
 
@@ -756,13 +756,13 @@
         $$\min_\theta\; \widehat{\mathrm{MMD}}^2\big(\{x_i\}_{i=1}^N,\; \{g_\theta(u_j)\}_{j=1}^M\big),
         \qquad k(x,y) = \exp\!\left(-\frac{\Vert x - y\Vert_2^2}{2\sigma^2}\right).$$
         <p>
-            There is <strong>no discriminator and no minimax</strong> &mdash; it is a plain minimization,
+            There is <strong>no discriminator and no minimax</strong>, so it is a plain minimization,
             which is the whole appeal. Because a characteristic kernel's feature map contains all
             moments, this is moment matching to infinite order.
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 1 &mdash; GMMN training</div>
+            <div class="algo-title">Algorithm 1: GMMN training</div>
 <pre><code>Given: kernel k (usually a mixture of Gaussians with bandwidths sigma_1..sigma_S)
 repeat:
   1. X <- minibatch of N real samples
@@ -776,8 +776,8 @@ repeat:
 
         <p>
             The weaknesses are exactly the ones &sect;3 and &sect;6 predict. Performance is highly
-            sensitive to $\sigma$ &mdash; the standard fix is a mixture of kernels over several bandwidths
-            &mdash; large batches are mandatory, and a fixed kernel in pixel space measures a notion of
+            sensitive to $\sigma$, for which the standard fix is a mixture of kernels over several bandwidths,
+            large batches are mandatory, and a fixed kernel in pixel space measures a notion of
             similarity that has nothing to do with perceptual similarity. GMMN partly compensates by
             running MMD in the latent space of a pretrained autoencoder, which is already an admission
             that <em>the kernel should be learned</em>.
@@ -798,7 +798,7 @@ repeat:
         <ul>
             <li>
                 <strong>Weight clipping</strong> (original WGAN): clamp every weight to $[-c,c]$. It works
-                but is crude &mdash; it biases the critic toward very simple functions, and since the
+                but is crude, because it biases the critic toward very simple functions, and since the
                 effective Lipschitz bound is a product over layers, gradients decay or explode
                 exponentially with depth. This is why the paper recommends RMSProp over momentum-based
                 optimizers <a href="#r-binkowski">[14]</a>.
@@ -820,7 +820,7 @@ repeat:
         </ul>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 2 &mdash; WGAN with gradient penalty</div>
+            <div class="algo-title">Algorithm 2: WGAN with gradient penalty</div>
 <pre><code>repeat:
   # ---- critic: n_critic inner steps (typically 5)
   for i = 1..n_critic:
@@ -844,7 +844,7 @@ repeat:
             The unresolved objection is capacity. Arora et al. <a href="#r-arora">[8]</a> showed a network
             critic cannot represent the true Wasserstein supremum, so WGAN is optimizing a weaker
             surrogate than advertised. If a single learned function is too weak, an obvious response is
-            to compare in a richer space &mdash; match higher-order moments through a kernel &mdash; which
+            to compare in a richer space, matching higher-order moments through a kernel, which
             is the next section.
         </p>
 
@@ -867,7 +867,7 @@ repeat:
         <p>
             Why compose with a Gaussian rather than let the network output a similarity directly? Because
             an arbitrary learned $f_w(x,x')$ need not be positive definite, and then none of the RKHS
-            theory &mdash; the closed form, the metric property, the mean embedding &mdash; applies. The
+            theory, including the closed form, the metric property, and the mean embedding, applies. The
             composition gets a learned representation while keeping the guarantees for free.
         </p>
         <p>
@@ -878,7 +878,7 @@ repeat:
         \;-\; \lambda\, \mathbb{E}_{y \in X \cup g_\theta(Z)} \big\Vert y - f_{w_d}\big(f_{w_e}(y)\big)\big\Vert_2^2 .$$
 
         <div class="algo">
-            <div class="algo-title">Algorithm 3 &mdash; MMD-GAN</div>
+            <div class="algo-title">Algorithm 3: MMD-GAN</div>
 <pre><code>repeat:
   # ---- adversarial kernel: maximize MMD in the learned feature space
   for i = 1..n_critic:
@@ -898,8 +898,8 @@ repeat:
         <p>
             Empirically MMD-GAN beats GMMN decisively and is competitive with WGAN at smaller network
             size and shorter training time <a href="#r-binkowski">[14]</a>. Two refinements matter. First,
-            the same Lipschitz problem reappears &mdash; an unconstrained $f_w$ can inflate MMD without
-            bound &mdash; and the fix that works is to regularize the <em>features</em> rather than the
+            the same Lipschitz problem reappears, since an unconstrained $f_w$ can inflate MMD without
+            bound, and the fix that works is to regularize the <em>features</em> rather than the
             witness function: gradient-constrained MMD <a href="#r-arbel">[18]</a> and Sobolev GAN
             <a href="#r-sobolev">[19]</a> both penalize the gradient of the critic/features, effectively
             "weakening" the MMD into something with better-behaved gradients. Second, this line gave the
@@ -918,7 +918,7 @@ repeat:
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 4 &mdash; f-GAN</div>
+            <div class="algo-title">Algorithm 4: f-GAN</div>
 <pre><code>Given: convex phi with phi(1)=0; conjugate phi*; output activation a_phi
 repeat:
   x <- real batch ; y <- g_theta(z)
@@ -951,7 +951,7 @@ repeat:
         $$\mathrm{OT}_\varepsilon(P,Q) = \min_{\gamma\in\Pi(P,Q)} \mathbb{E}_\gamma\big[c(x,y)\big] + \varepsilon\, \mathrm{KL}\big(\gamma \Vert P\otimes Q\big),$$
         <p>
             which turns the linear program into a strictly convex one solvable by a few dozen iterations
-            of the <strong>Sinkhorn</strong> algorithm &mdash; alternating row and column rescalings of
+            of the <strong>Sinkhorn</strong> algorithm, alternating row and column rescalings of
             $K = e^{-C/\varepsilon}$, all differentiable and all on the GPU <a href="#r-cuturi">[20]</a>.
             Since $\mathrm{OT}_\varepsilon(P,P) \ne 0$, one uses the debiased
             <strong>Sinkhorn divergence</strong> <a href="#r-genevay">[21]</a>
@@ -971,7 +971,7 @@ repeat:
         <p>
             Everything so far compares $P$ and $Q$ through function values. A different idea: compare
             them through the <strong>gradients of their log-densities</strong>. This buys a large
-            advantage &mdash; $\nabla_x \log p(x)$ is invariant to the normalizing constant of $p$ &mdash;
+            advantage, since $\nabla_x \log p(x)$ is invariant to the normalizing constant of $p$,
             so it works when the target is known only up to a constant, which is exactly the situation in
             Bayesian inference, energy-based models, and reward-tilted policies.
         </p>
@@ -994,7 +994,7 @@ repeat:
         </p>
         $$\mathrm{KSD}(Q, P) = \sup_{\Vert f\Vert_{\mathcal{H}_k}\le 1} \mathbb{E}_{x\sim Q}\big[\mathcal{A}_p f(x)\big]$$
         <p>
-            is zero iff $Q = P$, has a closed form like MMD, and &mdash; the important part &mdash;
+            is zero iff $Q = P$, has a closed form like MMD, and, the important part,
             requires only <em>samples from $Q$</em> and the <em>score of $P$</em>
             <a href="#r-ksd">[24]</a>. Turning its gradient into a particle update gives Stein variational
             gradient descent <a href="#r-svgd">[25]</a>, which moves a set of particles to match a target
@@ -1009,7 +1009,7 @@ repeat:
             <em>without ever computing a discrepancy</em>. A diffusion model regresses the score of noisy
             data; a flow matching model regresses a conditional velocity field. Both objectives are plain
             least squares whose minimizer provably transports the prior onto the data distribution.
-            There is no adversary, no kernel, no density ratio &mdash; and this is a large part of why
+            There is no adversary, no kernel, no density ratio, and this is a large part of why
             they displaced GANs. I wrote about the details in
             <a href="gen_models.html">The Evolution of Generative Models</a>.
         </p>
@@ -1032,8 +1032,8 @@ repeat:
             <li>
                 <strong>DANN</strong> <a href="#r-dann">[26]</a> attaches a domain classifier through a
                 <em>gradient reversal layer</em>, so the features are trained to maximize the domain
-                classifier's loss. That is an adversarial JS minimization implemented in one backward pass
-                &mdash; no alternating loop, which is a nice trick.
+                classifier's loss. That is an adversarial JS minimization implemented in one backward pass,
+                with no alternating loop, which is a nice trick.
             </li>
             <li>
                 <strong>DAN / JAN</strong> <a href="#r-dan">[27]</a> add a multi-kernel MMD penalty between
@@ -1043,7 +1043,7 @@ repeat:
             <li>
                 <strong>CORAL</strong> <a href="#r-coral">[28]</a> matches only second-order statistics,
                 $\Vert C_{\text{src}} - C_{\text{tgt}}\Vert_F^2$. This is MMD with a polynomial kernel of
-                degree two, i.e. deliberately weak matching &mdash; and it is often competitive, which is
+                degree two, i.e. deliberately weak matching, and it is often competitive, which is
                 a useful reminder that stronger discrepancies are not automatically better.
             </li>
         </ul>
@@ -1061,7 +1061,7 @@ repeat:
             minimize the reverse KL between the student's output distribution and the teacher's.
         </p>
         <p>
-            The problem is that neither density is available &mdash; but their <em>scores</em> are, and
+            The problem is that neither density is available, but their <em>scores</em> are, and
             the gradient of reverse KL only needs scores. For the noised student distribution
             $q_{\theta,t}$ and noised teacher $p_t$,
         </p>
@@ -1079,7 +1079,7 @@ repeat:
         </p>
 
         <div class="algo">
-            <div class="algo-title">Algorithm 5 &mdash; Distribution matching distillation (sketch)</div>
+            <div class="algo-title">Algorithm 5: Distribution matching distillation (sketch)</div>
 <pre><code>Frozen: teacher score s_real(x_t, t) from the pretrained diffusion model
 Learn:  one-step generator g_theta ; auxiliary "fake" score s_fake(x_t, t; xi)
 
@@ -1116,9 +1116,9 @@ repeat:
             <a href="#r-minillm">[33]</a> switched to reverse KL for exactly this reason, so the student
             concentrates on the teacher's high-probability modes; because the objective is now an
             expectation under the student, it requires policy-gradient machinery.
-            <strong>Generalized KD</strong> <a href="#r-gkd">[34]</a> makes both choices explicit &mdash;
+            <strong>Generalized KD</strong> <a href="#r-gkd">[34]</a> makes both choices explicit,
             a divergence parameter (interpolated JSD) and a data source (teacher-generated vs
-            student-generated sequences) &mdash; and shows the second matters at least as much, since
+            student-generated sequences), and shows the second matters at least as much, since
             training on the student's own outputs eliminates the train/inference distribution mismatch.
         </p>
 
@@ -1131,8 +1131,8 @@ repeat:
         \qquad\Longrightarrow\qquad
         \pi^\star(y|x) \;\propto\; \pi_{\text{ref}}(y|x)\,\exp\!\Big(\tfrac{1}{\beta} r(x,y)\Big).$$
         <p>
-            The optimum is a known, unnormalized target distribution &mdash; a reward-tilted reference
-            model &mdash; and RL is just one way of matching it. DPO <a href="#r-dpo">[35]</a> inverts the
+            The optimum is a known, unnormalized target distribution, a reward-tilted reference
+            model, and RL is just one way of matching it. DPO <a href="#r-dpo">[35]</a> inverts the
             relation to write $r$ in terms of $\pi^\star$ and $\pi_{\text{ref}}$, eliminating both the
             reward model and the sampling loop. The intractable normalizer cancels because the loss only
             involves <em>differences</em> of log-ratios between a preferred and dispreferred response,
@@ -1144,7 +1144,7 @@ repeat:
         <p>
             Two smaller but instructive uses. <strong>Dataset distillation by distribution matching</strong>
             <a href="#r-dm">[36]</a> synthesizes a tiny training set whose feature-mean embedding matches
-            the real dataset's under randomly initialized encoders &mdash; MMD with a random-feature
+            the real dataset's under randomly initialized encoders, MMD with a random-feature
             kernel, and dramatically cheaper than the gradient-matching alternatives.
         </p>
         <p>
@@ -1156,7 +1156,7 @@ repeat:
                 each set and computes the closed-form $W_2^2$ between them,
                 $\Vert\mu_1-\mu_2\Vert^2 + \operatorname{Tr}\big(\Sigma_1+\Sigma_2-2(\Sigma_1\Sigma_2)^{1/2}\big)$.
                 It is a Wasserstein distance under a Gaussian assumption, and it is biased at small
-                sample sizes &mdash; FID computed on 5k samples is not comparable to FID on 50k.
+                sample sizes, so FID computed on 5k samples is not comparable to FID on 50k.
             </li>
             <li>
                 <strong>KID</strong> <a href="#r-binkowski">[14]</a> is the unbiased $\mathrm{MMD}^2$
@@ -1188,12 +1188,12 @@ repeat:
                 </tr>
                 <tr>
                     <td>Matching in pixel space from scratch</td>
-                    <td>Learned critic: WGAN-GP or hinge loss with spectral norm &mdash; or, better, don't; use diffusion / flow matching</td>
+                    <td>Learned critic: WGAN-GP or hinge loss with spectral norm, or, better, don't; use diffusion / flow matching</td>
                     <td>Fixed kernels do not encode perceptual similarity; the critic has to learn the right notion of difference.</td>
                 </tr>
                 <tr>
                     <td>Both supports are (nearly) disjoint</td>
-                    <td>An IPM &mdash; $W_1$, MMD, Sinkhorn</td>
+                    <td>An IPM, such as $W_1$, MMD, or Sinkhorn</td>
                     <td>$\phi$-divergences saturate and give no gradient (&sect;3).</td>
                 </tr>
                 <tr>
@@ -1235,7 +1235,7 @@ repeat:
         <p>
             <strong>MMD's real advantage is not statistical power, it is that the supremum is
             closed-form.</strong> No inner optimization means no minimax, no stale critic, no unknown
-            approximation gap &mdash; you pay for it by having to choose a kernel and use large batches.
+            approximation gap, but you pay for it by having to choose a kernel and use large batches.
             MMD-GAN's contribution is recognizing that the kernel can be learned while keeping the
             closed form, by composing a learned injective feature map with a characteristic kernel.
         </p>

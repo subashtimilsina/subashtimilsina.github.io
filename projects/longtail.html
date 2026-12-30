@@ -311,7 +311,7 @@
         <p>
             Real-world image datasets are almost never balanced. A handful of <em>head</em> classes carry the bulk of
             the samples, while a long list of <em>tail</em> classes have only a few. When a class-conditional generative
-            model — e.g. a conditional GAN (cGAN) — is trained on such data, two failure modes appear:
+            model, e.g. a conditional GAN (cGAN), is trained on such data, two failure modes appear:
         </p>
         <ul>
             <li><strong>Mode collapse on tail classes.</strong> The generator produces near-identical outputs for any
@@ -323,10 +323,10 @@
         <p>
             The natural way out is <strong>knowledge transfer from head to tail</strong>: similar classes (e.g. dog
             breeds) share most of their generative process, so the few samples we have for a tail class should benefit
-            from the abundant samples of nearby head classes. Most prior work — GSR-GAN<sup><a href="#ref2">[2]</a></sup>,
+            from the abundant samples of nearby head classes. Most prior work, including GSR-GAN<sup><a href="#ref2">[2]</a></sup>,
             Transitional GAN<sup><a href="#ref3">[3]</a></sup>,
-            Noisy-Twin<sup><a href="#ref4">[4]</a></sup>,
-            UTLO<sup><a href="#ref5">[5]</a></sup> — implements this idea with heuristics on architecture,
+            Noisy-Twin<sup><a href="#ref4">[4]</a></sup>, and
+            UTLO<sup><a href="#ref5">[5]</a></sup>, implements this idea with heuristics on architecture,
             regularization, or training schedules.
             We instead ground the knowledge transfer from head to tail transfer in a principled <strong>content-style generative model</strong> that explictly separates what is shared across all classes (content) and what is class-specific.
         </p>
@@ -336,7 +336,7 @@
             We have $N$ classes split into $M$ head classes (abundant data) and $N-M$ tail classes (scarce data).
             For class $n \in [N]$ we observe a dataset $\{ \bx_i^{(n)} \}_{i=1}^{D^{(n)}}$ with $D^{(n)}$ samples.
             The imbalance ratio is $\rho = D^{(1)} / D^{(N)}$. Our goal is to learn a single generative model that
-            produces high-fidelity, diverse samples for <em>every</em> class — including those with only a few real
+            produces high-fidelity, diverse samples for <em>every</em> class, including those with only a few real
             images.
         </p>
 
@@ -349,9 +349,9 @@
             We model every image as a composition of two latent factors:
         </p>
         <ul>
-            <li>The <strong>content</strong> $\bc$ — semantics shared across all classes (e.g., the pose of an animal
+            <li>The <strong>content</strong> $\bc$, semantics shared across all classes (e.g., the pose of an animal
                 face, the layout of a flower).</li>
-            <li>The <strong>style</strong> $\bs^{(n)}$ — class-specific appearance (e.g., fur texture for a particular
+            <li>The <strong>style</strong> $\bs^{(n)}$, class-specific appearance (e.g., fur texture for a particular
                 breed, petal color for a particular flower species).</li>
         </ul>
 
@@ -454,12 +454,12 @@
         </p>
 
 
-        <h2>Visualizing What the Model Learns — Does the Model Actually Recover Tail Classes?</h2>
+        <h2>Visualizing What the Model Learns: Does the Model Actually Recover Tail Classes?</h2>
 
         <p>
             With content and style representations, we can fix the content noise $\bz_{\rm C}$ and sweep across
             class embeddings to inspect how style varies. The figures below show qualitative results: the same
-            content (pose, layout) is preserved while only style (texture, color, breed) changes across classes —
+            content (pose, layout) is preserved while only style (texture, color, breed) changes across classes,
             including tail classes that had only 2–4 real samples.
         </p>
 
@@ -495,7 +495,7 @@
 
         <h3>Datasets</h3>
         <p>
-            We evaluate on four widely used long-tailed benchmarks. Tail-class size is what matters most — Flowers-LT
+            We evaluate on four widely used long-tailed benchmarks. Tail-class size is what matters most, and Flowers-LT
             for instance has tail classes with as few as 2 images.
         </p>
 
@@ -526,12 +526,12 @@
             failure. Following UTLO<sup><a href="#ref5">[5]</a></sup>, we report:
         </p>
         <ul>
-            <li><strong>FID-few / KID-few</strong> — computed against an <em>equal</em> number of real images per tail
+            <li><strong>FID-few / KID-few</strong>, computed against an <em>equal</em> number of real images per tail
                 class, isolating tail-class quality.</li>
-            <li><strong>FID-all / KID-all</strong> — standard scores over the entire dataset (50k generated images).</li>
+            <li><strong>FID-all / KID-all</strong>, standard scores over the entire dataset (50k generated images).</li>
         </ul>
 
-        <h3>Table 2 — FID-few and FID-all</h3>
+        <h3>Table 2: FID-few and FID-all</h3>
 
         <div class="table-wrap">
             <table class="results-table">
@@ -601,7 +601,7 @@
             font-weight:700;">Bold</span> = best, <span style="text-decoration:underline;">underline</span> = second.
         </p>
 
-        <h3>Table 3 — KID-few and KID-all (× 10³)</h3>
+        <h3>Table 3: KID-few and KID-all (× 10³)</h3>
 
         <div class="table-wrap">
             <table class="results-table">
@@ -674,11 +674,11 @@
         <ul>
             <li><strong>Best on every dataset, on every metric.</strong> Proposed wins both the
                 tail-focused (-few) and full-dataset (-all) variants of FID and KID across all four benchmarks.</li>
-            <li><strong>Largest gain on tail classes.</strong> On AnimalFaces-LT — the dataset with the smallest
-                resolution-adjusted images and a real (not synthetic) imbalance — KID-few drops from 19.1 (UTLO) to
+            <li><strong>Largest gain on tail classes.</strong> On AnimalFaces-LT, the dataset with the smallest
+                resolution-adjusted images and a real (not synthetic) imbalance, KID-few drops from 19.1 (UTLO) to
                 10.8, nearly halving the previous best.</li>
             <li><strong>Tail improvements don't cost head fidelity.</strong> Proposed also has the lowest FID-all and
-                KID-all, meaning the model isn't trading head-class quality for tail-class diversity — the
+                KID-all, meaning the model isn't trading head-class quality for tail-class diversity, since the
                 content–style decomposition lets it improve both.</li>
         </ul>
 

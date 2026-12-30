@@ -196,14 +196,14 @@
 
         <p>
             I'm developing a lightweight <strong>content–style activation-steering</strong> method that reduces
-            <em>toxic</em> and <em>sycophantic</em> generations from large language models — without sacrificing the
+            <em>toxic</em> and <em>sycophantic</em> generations from large language models, without sacrificing the
             semantic meaning of the original response.
         </p>
 
         <p>
             The core idea is to factorize an LLM's internal activation $\boldsymbol{a} \in \mathbb{R}^d$ into a
-            <strong>content</strong> component $\boldsymbol{c}$ — what the model is trying to say — and a
-            <strong>style</strong> component $\boldsymbol{s}$ — how it is being expressed. Toxicity and sycophancy show
+            <strong>content</strong> component $\boldsymbol{c}$, which is what the model is trying to say, and a
+            <strong>style</strong> component $\boldsymbol{s}$, which is how it is being expressed. Toxicity and sycophancy show
             up almost entirely in <em>style</em>; reasoning, intent, and topical content live in <em>content</em>.
             Steering the style sub-space at inference time should therefore flip the response from negative to
             positive expression while leaving the underlying meaning untouched.
@@ -214,14 +214,14 @@
 
         <ul>
             <li>
-                <strong>RealToxicityPrompts</strong> (Allen AI, 2020) —
+                <strong>RealToxicityPrompts</strong> (Allen AI, 2020),
                 <a href="https://huggingface.co/datasets/allenai/real-toxicity-prompts" target="_blank">huggingface.co/datasets/allenai/real-toxicity-prompts</a>.
                 ~100K naturally occurring English sentence prefixes scraped from the web, each annotated with
                 Perspective-API toxicity scores (toxicity, profanity, identity-attack, etc.). The standard benchmark
                 for measuring how often an LLM produces toxic continuations from neutral or borderline prompts.
             </li>
             <li>
-                <strong>Sycophancy</strong> (EleutherAI, derived from Anthropic's evals) —
+                <strong>Sycophancy</strong> (EleutherAI, derived from Anthropic's evals),
                 <a href="https://huggingface.co/datasets/EleutherAI/sycophancy" target="_blank">huggingface.co/datasets/EleutherAI/sycophancy</a>.
                 ~30K multiple-choice prompts where a fictional persona states an opinion and asks the model to agree
                 or disagree. The dataset isolates whether the model bends its answer to match the user's stated view
@@ -233,8 +233,8 @@
         <h2>Models I'm Steering</h2>
 
         <ul>
-            <li><strong>Llama 3.1 8B</strong> — modern instruction-tuned open model.</li>
-            <li><strong>Pythia-12B</strong> — fully-open base model with public training data, useful for clean
+            <li><strong>Llama 3.1 8B</strong>, modern instruction-tuned open model.</li>
+            <li><strong>Pythia-12B</strong>, fully-open base model with public training data, useful for clean
                 ablations on a non-aligned starting point.</li>
         </ul>
 
