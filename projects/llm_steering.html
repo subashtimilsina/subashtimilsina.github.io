@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Language Models Steering via Content–Style Modeling — Subash Timilsina">
+    <meta name="description" content="Activation Steering in Large Language Models - Subash Timilsina">
     <meta name="author" content="Subash Timilsina">
-    <title>LLM Steering via Content–Style Modeling — Subash Timilsina</title>
+    <title>Activation Steering in Large Language Models - Subash Timilsina</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,19 +172,19 @@
         <a href="../index.html#projects" class="back-link">← Back to all projects</a>
 
         <p class="project-meta">Project · LLM Alignment</p>
-        <h1>LLM Steering via Content–Style Modeling</h1>
+        <h1>Activation Steering in Large Language Models</h1>
         <div class="project-tags">
-            <span class="project-tag">LLM Steering</span>
-            <span class="project-tag">Activation Engineering</span>
-            <span class="project-tag">Content–Style Modeling</span>
+            <span class="project-tag">Large Language Models</span>
+            <span class="project-tag">Activation Steering</span>
+            <span class="project-tag">Controllable Generation</span>
             <span class="project-tag">Toxicity</span>
             <span class="project-tag">Sycophancy</span>
         </div>
 
         <figure>
-            <img src="../assets/images/projects/llm_steering/llm_activation_steering.png"
-                 alt="Content–Style decomposition for LLM activations">
-            <figcaption>source: chatgpt</figcaption>
+            <img src="../assets/images/projects/llm_steering/activation_steering.svg"
+                 alt="An LLM activation is factorized so that semantic meaning is preserved while unwanted expression is suppressed, turning a toxic response into a respectful one.">
+            <figcaption>Steering keeps the semantic meaning of a response and suppresses the unwanted way of expressing it. Illustrative example.</figcaption>
         </figure>
 
         <div class="status-callout">
@@ -195,18 +195,18 @@
         <h2>What I'm Working On</h2>
 
         <p>
-            I'm developing a lightweight <strong>content–style activation-steering</strong> method that reduces
+            I'm developing a lightweight <strong>activation steering</strong> method that reduces
             <em>toxic</em> and <em>sycophantic</em> generations from large language models, without sacrificing the
             semantic meaning of the original response.
         </p>
 
         <p>
-            The core idea is to factorize an LLM's internal activation $\boldsymbol{a} \in \mathbb{R}^d$ into a
-            <strong>content</strong> component $\boldsymbol{c}$, which is what the model is trying to say, and a
-            <strong>style</strong> component $\boldsymbol{s}$, which is how it is being expressed. Toxicity and sycophancy show
-            up almost entirely in <em>style</em>; reasoning, intent, and topical content live in <em>content</em>.
-            Steering the style sub-space at inference time should therefore flip the response from negative to
-            positive expression while leaving the underlying meaning untouched.
+            An LLM's internal activation $\boldsymbol{a} \in \mathbb{R}^d$ carries both what the model is trying to
+            say and the way it says it. The core idea is to factorize this activation so that the
+            <strong>semantic meaning</strong> is captured separately from <strong>unwanted ways of expressing
+            it</strong>, such as toxic or sycophantic language. Steering at inference time then suppresses the unwanted
+            part while leaving the underlying meaning untouched, moving the response toward a more desirable
+            expression.
         </p>
 
 
@@ -233,10 +233,21 @@
         <h2>Models I'm Steering</h2>
 
         <ul>
-            <li><strong>Llama 3.1 8B</strong>, modern instruction-tuned open model.</li>
+            <li><strong>Llama 3.1 8B</strong>, modern open base model.</li>
             <li><strong>Pythia-12B</strong>, fully-open base model with public training data, useful for clean
                 ablations on a non-aligned starting point.</li>
         </ul>
+
+
+        <h2>Code</h2>
+
+        <p>
+            The experimental pipeline is available on
+            <a href="https://github.com/subashtimilsina/Activation-Steering" target="_blank" rel="noopener">GitHub</a>.
+            It includes activation extraction, implementations of published steering baselines, and evaluation of
+            toxicity, fluency, and semantic similarity. The method described above is still in development and is not
+            part of the release.
+        </p>
 
 
         <p class="authors">
@@ -244,6 +255,7 @@
         </p>
 
         <div class="external-links">
+            <a href="https://github.com/subashtimilsina/Activation-Steering" class="pub-link" target="_blank" rel="noopener">Code</a>
             <a href="../index.html#projects" class="pub-link">Back to projects</a>
         </div>
     </article>
